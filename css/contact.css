@@ -1,0 +1,82 @@
+/* =====================================================
+   contact.css — styles only for the Get in touch page
+   ===================================================== */
+
+.page-contact { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+
+/* The content fills the screen; the footer sits at the bottom */
+.contact {
+  flex: 1; min-height: 802px; padding-top: 25px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+}
+
+/* ---- LET'S TALK billiard balls (js/lets-talk.js) ----
+   The lock-up is drawn on a 386 x 364 stage. --s shrinks it on phones (set by the script).
+   Without the script it simply shows as a still picture. */
+.lets-talk { position: relative; z-index: 5; flex: none; width: calc(386px * var(--s, 1)); height: calc(364px * var(--s, 1)); }
+.lets-talk__stage {
+  position: absolute; top: 0; left: 0; width: 386px; height: 364px;
+  transform: scale(var(--s, 1)); transform-origin: 0 0;
+  pointer-events: none;
+}
+.ball { position: absolute; width: 0; height: 0; will-change: transform; }
+.ball img { position: absolute; max-width: none; pointer-events: none; user-select: none; -webkit-user-select: none; }
+html.lt-intro .ball:not(.is-in) { visibility: hidden; }     /* no ball shows until it pops in (the flag is set in the page's <head>) */
+
+/* the ring never turns; the letter sits on a little sphere inside it */
+.ball__clip {
+  position: absolute; left: calc(var(--r) * -1px); top: calc(var(--r) * -1px);
+  width: calc(var(--r) * 2px); height: calc(var(--r) * 2px);
+  border-radius: 50%; overflow: hidden; perspective: 300px;
+}
+.ball__spin { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.ball__decal {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;        /* sits on the sphere's centre; the letter picture is offset from there */
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: translateZ(calc(var(--r) * 1px)) scale(calc(1 - var(--r) / 300));   /* the scale cancels the perspective, so the letter is its drawn size at rest */
+}
+.ball__decal--back { transform: rotateY(180deg) translateZ(calc(var(--r) * 1px)) scale(calc(1 - var(--r) / 300)); }
+
+/* the clickable circle (the ring pictures have square corners) */
+.ball__hit {
+  position: absolute; left: calc(var(--r) * -1px); top: calc(var(--r) * -1px);
+  width: calc(var(--r) * 2px); height: calc(var(--r) * 2px);
+  border-radius: 50%; pointer-events: auto; cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contact__links {
+  list-style: none; margin: 54px 0 0; padding: 0;
+  width: min(345px, 100% - 2 * var(--page-margin));
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.contact__links li:nth-child(-n+2) { grid-column: 1 / -1 }
+.contact-box {
+  display: flex; align-items: center; justify-content: center; height: 65px;
+  border: 1px solid var(--text-title); color: var(--text-title);
+  font-size: 16px; text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+@media (hover: hover) { .contact-box:hover { color: var(--button); border-color: var(--button); } }
+.contact-box:focus-visible { color: var(--button); border-color: var(--button); }
+.contact-box:active { color: var(--bg); background: var(--button); border-color: var(--button); }
+
+.page-contact .site-footer { margin-top: 0; padding-bottom: 54px; }
+
+@media (max-width: 767px) {
+  .contact { min-height: 573px; padding: 20px 0 32px; }
+  .contact__links { margin-top: 32px; gap: 16px; }
+  .contact-box { height: 62px; }
+  .page-contact .site-footer { padding-bottom: 26px; }
+}
+
+/* Sideways phones (a short, wide screen): everything gets smaller and closer together,
+   so the buttons fit without scrolling. Desktop and upright screens are not affected. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1199px) {
+  .contact { min-height: 0; padding-top: 0; }
+  .contact__links { margin-top: 12px; gap: 10px; }
+  .contact-box { height: 44px; }
+  .page-contact .site-footer { flex-direction: row; margin-top: 10px; padding-bottom: 10px; }
+}

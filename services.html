@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — Markuss Javier</title>
+  <meta name="description" content="Services by Markuss Javier: UI/UX design, visual identity, poster design, illustration, video editing, tattoo flashes, prints and more.">
+
+  <!-- Link preview: the picture and text shown when someone shares this page -->
+  <meta property="og:url" content="https://markussjavier.com/services.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Markuss Javier">
+  <meta property="og:title" content="Services — Markuss Javier">
+  <meta property="og:description" content="Services by Markuss Javier: UI/UX design, visual identity, poster design, illustration, video editing, tattoo flashes, prints and more.">
+  <meta property="og:image" content="https://markussjavier.com/assets/images/social-sharing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Markuss logo with the words Product Designer, Visual Artist, Drummer and Friend">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/enlarge.css">
+  <link rel="stylesheet" href="css/services.css">
+  <noscript><style>.svc-word { position: static; display: inline-block; margin: 4px 8px; } .svc-orbit { position: static; } .svc-method, .svc-tools { color: #fff; }</style></noscript>
+  <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("has-intro");setTimeout(function(){document.documentElement.classList.remove("has-intro")},4000)}</script>
+</head>
+<body class="page-services">
+
+  <!-- The grainy look of the big title (recreates Figma's "Texture" effect) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <filter id="grain-lg" x="-3%" y="-15%" width="106%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="blur"/>
+      <feComponentTransfer in="blur" result="soft"><feFuncA type="linear" slope="1.9"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="4" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.2 0 0 0 -1" result="grains"/>
+      <feComposite in="soft" in2="grains" operator="arithmetic" k1="0" k2="9" k3="-9" k4="0"/>
+    </filter>
+    <filter id="grain-sm" x="-3%" y="-15%" width="106%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.9" result="blur"/>
+      <feComponentTransfer in="blur" result="soft"><feFuncA type="linear" slope="1.7"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="1" seed="4" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.2 0 0 0 -0.45" result="grains"/>
+      <feComposite in="soft" in2="grains" operator="arithmetic" k1="0" k2="3.0" k3="-3.0" k4="0"/>
+    </filter>
+  </svg>
+
+  <header class="site-header site-header--nav">
+    <a class="site-logo" href="index.html" aria-label="Markuss, back to the homepage"><img src="assets/images/icons/home-logo.svg" width="99" height="48" alt=""></a>
+    <p class="page-label">Services</p>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V7H3V5ZM3 11H21V13H3V11ZM3 17H21V19H3V17Z"/></svg></button>
+  </header>
+
+  <main>
+    <!-- 1. Hero: the title with the six service words circling it (js/orbit-words.js) -->
+    <section class="svc-hero">
+      <div class="svc-hero__stage">
+        <h1 data-reveal class="title grain svc-hero__title">Services</h1>
+        <div class="svc-orbit" aria-hidden="true" data-a="232" data-b="72" data-tilt="-6" data-cx="0" data-cy="-2">
+          <span class="svc-word" data-dx="91"   data-dy="-77.5">Video Editing</span>
+          <span class="svc-word" data-dx="-110" data-dy="-55.5">Poster Design</span>
+          <span class="svc-word" data-dx="230"  data-dy="-17">Tattoo Flashes</span>
+          <span class="svc-word" data-dx="-222" data-dy="39">UI/UX Design</span>
+          <span class="svc-word" data-dx="115"  data-dy="50.5">Visual Identity</span>
+          <span class="svc-word" data-dx="-45"  data-dy="73">Illustration</span>
+        </div>
+        <p class="visually-hidden">Video editing, poster design, tattoo flashes, UI/UX design, visual identity and illustration.</p>
+      </div>
+      <p class="svc-hero__lead">Anyone can build anything<br class="br-desk"> these days. But does any of it<br class="br-desk"> even make sense?</p>
+      <p class="svc-hero__lead svc-hero__lead--green">I’m the guy who sticks around<br class="br-desk"> to make sure it does.</p>
+      <svg class="svc-hero__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M11 3h2v14.2l5.6-5.6 1.4 1.4-8 8-8-8 1.4-1.4 5.6 5.6V3z" fill="currentColor"/></svg>
+    </section>
+
+    <!-- 2. Method: the whole page turns #131712 while this section is on screen (js/section-bg.js) -->
+    <section class="svc-method" data-page-bg="#243524" aria-labelledby="method-intro">
+      <div class="svc-method__inner">
+        <p class="svc-method__intro" id="method-intro">Essentially, I use the same methodology<br class="br-desk"> for any kind of project. The entirety of my<br class="br-desk"> “design thinking” approach runs on these three steps:</p>
+        <ul class="svc-method__cards">
+          <li class="scard"><span class="scard__dot">I</span><span class="scard__label">Deconstruct</span><p class="scard__text">I first try to make sense of the mess. Who’s using this? What do they need here? What’s the blocker? Why are we here, even?</p></li>
+          <li class="scard"><span class="scard__dot">II</span><span class="scard__label">Declutter</span><p class="scard__text">Less is better. Less action, clearer steps, prompting one simple step at a time. Sometimes I go wild in posters, though.</p></li>
+          <li class="scard"><span class="scard__dot">III</span><span class="scard__label">Deliver</span><p class="scard__text">The work I put out there reflects the kind of designer I am. I stay in touch to make sure nothing messes up.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. What I build + tools: the page turns green -->
+    <section class="svc-tools" data-page-bg="#c0ffbd" aria-labelledby="tools-lead">
+      <div class="container svc-tools__inner">
+        <div class="svc-tools__grid">
+          <p class="svc-tools__lead" id="tools-lead">I’ve built on a wide range of products and services. These are the kinds I feel confident working on:</p>
+          <ul class="svc-tools__cards">
+            <li class="scard scard--plain"><span class="scard__dot"></span><span class="scard__label">Digital products</span><p class="scard__text">E-learning, e-commerce, onboarding, dashboards - for web and mobile apps</p></li>
+            <li class="scard scard--plain"><span class="scard__dot"></span><span class="scard__label">Websites</span><p class="scard__text">Browser-based platforms with breakpoints for mobile, tablet and desktop</p></li>
+            <li class="scard scard--plain"><span class="scard__dot"></span><span class="scard__label">Design systems</span><p class="scard__text">Components, tokens, icons, templates - each with detailed guidelines and documentation</p></li>
+          </ul>
+        </div>
+        <ul class="svc-tools__lists">
+          <li><h3>Main tools</h3><p>Figma,<br>Figjam</p></li>
+          <li><h3>Sidekicks</h3><p>Figma Agent,<br>Figma Make,<br>Claude</p></li>
+          <li><h3>Visuals</h3><p>Photoshop,<br>Procreate,<br>LottieFiles</p></li>
+          <li><h3>Video</h3><p>Capcut,<br>Premiere</p></li>
+          <li><h3>Audio</h3><p>Audacity,<br>Moises</p></li>
+          <li><h3>Communication</h3><p>Slack,<br>WhatsApp,<br>Discord</p></li>
+          <li><h3>Hosting</h3><p>GitHub,<br>Cloudflare,<br>GoDaddy</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Back to the normal background: contact -->
+    <section class="container svc-contact" aria-labelledby="contact-title">
+      <h2 class="title title--xl grain svc-contact__title" id="contact-title">My lines are open if you<br class="br-desk"> have anything interesting<br class="br-desk"> for us to build on.</h2>
+      <div class="svc-contact__buttons">
+        <a class="btn" href="mailto:hi@markussjavier.com?subject=Hello%2C%20friend.%20Kumusta%20ka%3F">Email</a>
+        <a class="btn btn--secondary" href="https://cv.me/Rd664c86a" target="_blank" rel="noopener noreferrer">CV.me</a>
+      </div>
+    </section>
+
+    <div class="svc-rule" role="presentation"></div>
+
+    <!-- 5. On the side (slides in like the About me hero text) -->
+    <section class="container svc-side" aria-label="On the side">
+      <div class="svc-side__text" data-reveal-slide-scroll>
+        <p>On the side, I make prints (framed pieces, stickers, postcards), design tattoo flashes, edit videos (for reels and personal short films), illustrate characters and logos, and craft presentations.</p>
+        <p>I do all these in rotation and to my surprise, I’m actually good at all of them. Not bragging, just trying my best to optimize the doom that is ADHD.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="prints" aria-labelledby="prints-title">
+      <h2 class="title grain" id="prints-title">Prints</h2>
+      <ul class="grid-12 cards-grid cards-grid--wide section__body">
+        <li>
+          <article class="info-card">
+            <img data-enlarge="print" data-zoom="assets/images/about/prints/zoom/trail.webp" data-zoom-size="1600x2000" data-zoom-name="“Trail” artwork" src="assets/images/about/prints/trail.webp" width="1066" height="1070" loading="lazy" alt="“Trail” print in a black frame">
+            <div class="info-card__body">
+              <p class="meta">PHP 6,000.00</p>
+              <h3 class="card-title">“Trail”</h3>
+              <p class="card-note">16” x 20” print on black frame</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="info-card">
+            <img data-enlarge="print" data-zoom="assets/images/about/prints/zoom/catstrail.webp" data-zoom-size="1600x2000" data-zoom-name="“Cats Trail” artwork" src="assets/images/about/prints/catstrail.webp" width="1070" height="1070" loading="lazy" alt="“Cats Trail” print in a black frame">
+            <div class="info-card__body">
+              <p class="meta meta--unavailable">UNAVAILABLE</p>
+              <h3 class="card-title">“Cats Trail”</h3>
+              <p class="card-note">16” x 20” print on black frame</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="info-card">
+            <img data-enlarge="print" data-zoom="assets/images/about/prints/zoom/cats.webp" data-zoom-size="1600x2000" data-zoom-name="“Cats” artwork" src="assets/images/about/prints/cats.webp" width="1066" height="1070" loading="lazy" alt="“Cats” print in a black frame">
+            <div class="info-card__body">
+              <p class="meta">PHP 6,000.00</p>
+              <h3 class="card-title">“Cats”</h3>
+              <p class="card-note">16” x 20” print on black frame</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <div class="cta">
+        <p>Interested in buying my prints?</p>
+        <a class="btn" href="https://wa.me/639274761596" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="container section" id="tattoo" aria-labelledby="tattoo-title">
+      <h2 class="title grain" id="tattoo-title">Tattoo Flashes</h2>
+      <div class="grid-12 flash-sets section__body">
+        <div class="flash-set">
+          <img src="assets/images/about/tattoo/explore.webp" width="1070" height="1070" loading="lazy" alt="Exploratour exclusive flash sheet">
+          <div class="flash-small">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/wander.webp" width="310" height="310" loading="lazy" alt="Wander tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/acknowledge.webp" width="310" height="310" loading="lazy" alt="Acknowledge tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/frolick.webp" width="310" height="310" loading="lazy" alt="Frolick tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/greet.webp" width="310" height="310" loading="lazy" alt="Greet tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/pose.webp" width="310" height="310" loading="lazy" alt="Pose tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/staygrounded.webp" width="310" height="310" loading="lazy" alt="Stay Grounded tattoo flash design">
+          </div>
+        </div>
+        <div class="flash-set">
+          <img src="assets/images/about/tattoo/bic.webp" width="1070" height="1070" loading="lazy" alt="Beauty in Chaos and Friends flash sheet">
+          <div class="flash-small">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/bikedog.webp" width="310" height="310" loading="lazy" alt="Bikedog tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/scorpion.webp" width="310" height="310" loading="lazy" alt="Scorpion tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/kon.webp" width="310" height="310" loading="lazy" alt="Kon tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/catdog.webp" width="310" height="310" loading="lazy" alt="Catdog tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/catcam.webp" width="310" height="310" loading="lazy" alt="Catcam tattoo flash design">
+          <img data-enlarge="tattoo" src="assets/images/about/tattoo/catbox.webp" width="310" height="310" loading="lazy" alt="Catbox tattoo flash design">
+          </div>
+        </div>
+      </div>
+      <div class="cta">
+        <p>Repeatable flash designs, available for tattooing.<br>Interested in getting one?</p>
+        <a class="btn" href="https://www.instagram.com/norink__/" target="_blank" rel="noopener noreferrer">@norink__ on Instagram</a>
+      </div>
+    </section>
+
+    <section class="container section" id="video" aria-labelledby="video-title">
+      <h2 class="title grain" id="video-title">Video Edits</h2>
+      <ul class="grid-12 videos section__body">
+        <li><a class="video-tile" href="https://www.instagram.com/reel/DW8eJ8cPJhf/" target="_blank" rel="noopener noreferrer" aria-label="Watch video edit 1 of 8 on Instagram"><img data-preview="assets/images/about/videos/preview/quinao" src="assets/images/about/videos/quinao.webp" width="498" height="684" loading="lazy" alt=""></a></li>
+        <li><a class="video-tile" href="https://www.instagram.com/reel/DVXuOgjkuoI/" target="_blank" rel="noopener noreferrer" aria-label="Watch video edit 2 of 8 on Instagram"><img data-preview="assets/images/about/videos/preview/pandesal" src="assets/images/about/videos/pandesal.webp" width="498" height="684" loading="lazy" alt=""></a></li>
+        <li><a class="video-tile" href="https://www.instagram.com/reel/DPm04Ysj1s1/" target="_blank" rel="noopener noreferrer" aria-label="Watch video edit 3 of 8 on Instagram"><img data-preview="assets/images/about/videos/preview/romelo" src="assets/images/about/videos/romelo.webp" width="498" height="684" loading="lazy" alt=""></a></li>
+        <li><a class="video-tile" href="https://www.instagram.com/reel/DdyP4G3PT68/" target="_blank" rel="noopener noreferrer" aria-label="Watch video edit 4 of 8 on Instagram"><img data-preview="assets/images/about/videos/preview/coffeeoutside" src="assets/images/about/videos/coffeeoutside.webp" width="498" height="684" loading="lazy" alt=""></a></li>
+        <li><a class="video-tile" href="https://www.instagram.com/p/DOiZuFsEnn0/" target="_blank" rel="noopener noreferrer" aria-label="Watch video edit 5 of 8 on Instagram"><img data-preview="assets/images/about/videos/preview/explotrailer" src="assets/images/about/videos/explotrailer.webp" width="498" height="684" loading="lazy" alt=""></a></li>
+        <li><a class="video-tile" href="https://www.instagram.com/p/DLQGDTBPOIZ/" target="_blank" rel="noopener noreferrer" aria-label="Watch video edit 6 of 8 on Instagram"><img data-preview="assets/images/about/videos/preview/swift2025" src="assets/images/about/videos/swift2025.webp" width="498" height="684" loading="lazy" alt=""></a></li>
+        <li><a class="video-tile" href="https://www.instagram.com/p/DKEqmwdP7LN/" target="_blank" rel="noopener noreferrer" aria-label="Watch video edit 7 of 8 on Instagram"><img data-preview="assets/images/about/videos/preview/rtd" src="assets/images/about/videos/rtd.webp" width="498" height="684" loading="lazy" alt=""></a></li>
+        <li><a class="video-tile" href="https://www.instagram.com/reel/DW1e5kFjjSZ/" target="_blank" rel="noopener noreferrer" aria-label="Watch video edit 8 of 8 on Instagram"><img data-preview="assets/images/about/videos/preview/tusok" src="assets/images/about/videos/tusok.webp" width="498" height="684" loading="lazy" alt=""></a></li>
+      </ul>
+    </section>
+
+    <!-- Closing call to action (the title animates in when you scroll to it) -->
+    <section class="container closing" aria-labelledby="closing-title">
+      <h2 class="title grain closing__title" id="closing-title" data-reveal-scroll>Let’s make sense of something.</h2>
+      <p class="closing__text">Open to full-time product design roles,<br class="br-desk"> and to select projects.</p>
+      <p class="closing__where">Metro Manila / Philippines / Remote</p>
+      <a class="btn closing__btn" href="contact.html">Talk to me</a>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Copyright © 2026<br>Made by Markuss Javier</p>
+    <p class="site-footer__right">Designed in Figma,<br>built with Claude Code.</p>
+  </footer>
+
+  <script src="js/enlarge.js"></script>
+  <script src="js/print-zoom.js"></script>
+  <script src="js/video-preview.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/orbit-words.js"></script>
+  <script src="js/section-bg.js"></script>
+  <script src="js/touch.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0254937c5268467c976f8fced0f6933c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

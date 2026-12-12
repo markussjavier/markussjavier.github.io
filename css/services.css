@@ -1,0 +1,120 @@
+/* =====================================================
+   services.css — styles only for the Services page
+   (the moved Prints / Tattoo Flashes / Video Edits blocks still use about.css)
+   ===================================================== */
+
+/* ---- 1. Hero: title with the six words circling it ---- */
+.svc-hero { display: flex; flex-direction: column; align-items: center; text-align: center; overflow-x: clip; padding-bottom: 20px; }
+.svc-hero__stage { position: relative; width: 100%; height: 77px; margin-top: 155px; display: flex; justify-content: center; align-items: center; }
+.svc-hero__title { margin: 0; font-size: 64px; position: relative; z-index: 1; }
+/* the orbit's centre = the centre of the title */
+.svc-orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.svc-word {
+  position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+  font-size: 12px; line-height: 18px; color: var(--text-primary);
+}
+.svc-hero__lead {
+  margin-top: 115px; max-width: 520px;
+  font-family: var(--font-title); font-weight: 700; font-size: 24px; line-height: 28.8px; letter-spacing: var(--ls-heading);
+  color: var(--text-title);
+}
+.svc-hero__lead--green { margin-top: 24px; color: var(--button); }
+.svc-hero__arrow { margin-top: 80px; color: var(--button); }
+
+/* ---- Cards used in the method + "what I build" sections ----
+   Desktop: fixed height, label row on top and text pinned to the bottom.
+   Phones: the height follows the text, with a smaller gap between the two (see the phone block). */
+.scard {
+  list-style: none; border: 1px solid currentColor; padding: 24px 32px 31px;
+  display: grid; grid-template-columns: auto 1fr; align-content: space-between; align-items: center; row-gap: 24px;
+}
+.scard__dot {
+  width: 16px; height: 16px; border: 1px solid currentColor; border-radius: 50%;
+  display: grid; place-items: center; font-size: 12px; line-height: 1; letter-spacing: 0;
+}
+.scard__label { justify-self: end; font-size: 12px; line-height: 16px; letter-spacing: .14em; text-transform: uppercase; }
+.scard__text { grid-column: 1 / -1; font-size: 16px; line-height: 24px; margin: 0; }
+
+/* ---- 2. Method (the page turns #131712) ---- */
+.svc-method { padding: 131px 0 90px; color: #fff; }
+.svc-method__inner { width: min(1010px, 100% - 2 * var(--page-margin)); margin-inline: auto; }
+.svc-method__intro { text-align: center; font-size: 16px; line-height: 24px; color: var(--text-title); }
+.svc-method__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 40px 0 0; padding: 0; }
+.svc-method .scard { height: 258px; border-color: #fff; }
+.svc-method .scard__dot { width: 28px; height: 28px; }
+.svc-method .scard__label { color: var(--button); }
+
+/* ---- 3. What I build + tools (the page turns green; text goes dark when it does) ---- */
+.svc-tools { padding: 180px 0 89px; color: #fff; transition: color .8s ease; }
+.svc-tools.is-on { color: var(--bg); }
+.svc-tools__grid {
+  display: grid; align-items: start; column-gap: var(--grid-gap); row-gap: 35px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+.svc-tools__lead {
+  grid-column: 1; margin: 0;
+  font-family: var(--font-title); font-weight: 700; font-size: 24px; line-height: 28.8px; letter-spacing: var(--ls-heading);
+}
+.svc-tools__cards { display: contents; margin: 0; padding: 0; }
+.svc-tools .scard { height: 234px; }
+.svc-tools__lists { display: flex; justify-content: space-between; gap: 24px; margin: 92px 0 0; padding: 0; list-style: none; }
+.svc-tools__lists h3 {
+  margin: 0; font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 18px; letter-spacing: .14em; text-transform: uppercase;
+}
+.svc-tools__lists p { margin-top: 1px; font-size: 14px; line-height: 21px; }
+
+/* ---- 4. Contact ---- */
+.svc-contact { padding-top: 189px; }
+.svc-contact__title { margin: 0; font-size: 80px; line-height: 80px; }
+.svc-contact__buttons { display: flex; gap: 24px; margin-top: 149px; }
+.svc-rule { height: 1px; margin-top: 120px; background: #505050; }
+
+/* ---- 5. On the side ---- */
+.svc-side { margin-top: 101px; }
+.svc-side__text {
+  max-width: 920px;
+  font-family: var(--font-title); font-weight: 700; font-size: 32px; line-height: 38px; letter-spacing: var(--ls-heading); color: var(--text-title);
+}
+.svc-side__text p + p { margin-top: 24px; }
+
+/* the moved sections + closing */
+.page-services .section { margin-top: 120px; }
+.page-services #prints { margin-top: 102px; }
+.page-services .closing { margin-top: 120px; }
+.page-services .site-footer { margin-top: 119px; padding-bottom: 82px; }
+
+/* ---- Phones ---- */
+@media (max-width: 767px) {
+  .svc-hero { padding-bottom: 18px; }
+  .svc-hero__stage { margin-top: 85px; }
+  .svc-hero__lead { margin-top: 100px; max-width: 275px; font-size: 24px; line-height: 24px; }
+  .svc-hero__lead .br-desk { display: none; }
+  .svc-hero__lead--green { margin-top: 24px; }
+  .svc-hero__arrow { margin-top: 60px; }
+
+  .svc-method { padding: 89px 0 80px; }
+  .svc-method__intro { font-size: 14px; line-height: 21px; }
+  .svc-method__intro .br-desk { display: none; }
+  .svc-method__cards { grid-template-columns: 1fr; gap: 25px; margin-top: 22px; }
+  .svc-method .scard, .svc-tools .scard { height: auto; row-gap: 20px; }
+
+  .svc-tools { padding: 90px 0 132px; }
+  .svc-tools__grid { display: block; }
+  .svc-tools__cards { display: grid; gap: 21px; margin-top: 25px; }
+  .svc-tools__lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; margin-top: 48px; }
+
+  .svc-contact { padding-top: 103px; }
+  .svc-contact__title { font-size: 40px; line-height: 40px; }
+  .svc-contact__title .br-desk { display: none; }
+  .svc-contact__buttons { flex-direction: column; gap: 17px; margin-top: 71px; }
+  .svc-contact__buttons .btn { display: flex; width: 100%; font-size: 14px; }
+  .svc-rule { margin-top: 120px; }
+
+  .svc-side { margin-top: 81px; }
+  .svc-side__text { font-size: 24px; line-height: 28.8px; }
+
+  .page-services .section { margin-top: 80px; }
+  .page-services #prints { margin-top: 80px; }
+  .page-services .closing { margin-top: 119px; }
+  .page-services .site-footer { margin-top: 47px; padding-bottom: 87px; }
+}

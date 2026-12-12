@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoanMatcha — Case studies — Markuss Javier</title>
+  <meta name="description" content="Case studies by Markuss Javier, product designer and visual artist.">
+
+  <!-- Link preview: the picture and text shown when someone shares this page -->
+  <meta property="og:url" content="https://markussjavier.com/case-studies.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Markuss Javier">
+  <meta property="og:title" content="Case studies — Markuss Javier">
+  <meta property="og:description" content="Case studies by Markuss Javier, product designer and visual artist.">
+  <meta property="og:image" content="https://markussjavier.com/assets/images/social-sharing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Markuss logo with the words Product Designer, Visual Artist, Drummer and Friend">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/case-studies.css">
+  <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("has-intro");setTimeout(function(){document.documentElement.classList.remove("has-intro")},4000)}</script>
+</head>
+<body>
+
+  <!-- ===== Fixed top bar: Back + tabs ===== -->
+  <header class="cs-header">
+    <div class="container cs-header__inner">
+      <a class="site-logo" href="index.html" aria-label="Markuss, back to the homepage"><img src="assets/images/icons/home-logo.svg" width="99" height="48" alt=""></a>
+
+      <nav class="cs-tabs" role="tablist" aria-label="Case studies">
+        <a class="cs-tab" role="tab" id="tab-loanmatcha" href="#loanmatcha" data-tab="loanmatcha" aria-controls="panel-loanmatcha">LoanMatcha</a>
+        <a class="cs-tab" role="tab" id="tab-sel"        href="#sel"        data-tab="sel"        aria-controls="panel-sel">SEL</a>
+        <a class="cs-tab" role="tab" id="tab-santi"      href="#santi"      data-tab="santi"      aria-controls="panel-santi">Santi</a>
+      </nav>
+
+      <!-- phones: the tabs become this dropdown (js/case-studies.js keeps it in sync with the tabs) -->
+      <div class="cs-select">
+        <button class="cs-select__btn" type="button" aria-expanded="false" aria-controls="cs-select-list"><span class="cs-select__label">LoanMatcha</span><svg class="cs-select__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+        <ul class="cs-select__list" id="cs-select-list">
+          <li><a href="#loanmatcha" data-select="loanmatcha">LoanMatcha</a></li>
+          <li><a href="#sel" data-select="sel">SEL</a></li>
+          <li><a href="#santi" data-select="santi">Santi</a></li>
+        </ul>
+      </div>
+
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V7H3V5ZM3 11H21V13H3V11ZM3 17H21V19H3V17Z"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         LOANMATCHA
+         ===================================================== -->
+    <div class="cs-panel" role="tabpanel" id="panel-loanmatcha" aria-labelledby="tab-loanmatcha">
+      <!-- Opening #sel or #santi directly: hide this first tab right away, so its pictures don't download -->
+      <script>if (/^#(sel|santi)$/.test(location.hash)) { document.getElementById('panel-loanmatcha').hidden = true; }</script>
+
+      <!-- Hero -->
+      <section class="cs-section cs-hero" id="lm-hero">
+        <div class="container cs-hero__grid">
+          <div class="cs-hero__text">
+            <h1 data-reveal class="title title--xl cs-title">What’s a better way to move money?</h1>
+            <p class="cs-hero__lead">I shaped LoanMatcha from the ground up, using AI to guide us in building a connected lending ecosystem that simplifies borrowing and unlocks collaborative funding opportunities.</p>
+          </div>
+
+          <!-- Hero artwork: phone with "You're approved!" and "Whisking in progress!" stickers -->
+          <figure class="media cs-hero__art" data-label="Hero artwork">
+            <img src="assets/images/case-studies/loanmatcha/loanmatcha-01-hero.webp" width="1110" height="1186" loading="lazy" alt="LoanMatcha mobile app home screen with approval and in-progress stickers" onerror="this.remove()">
+          </figure>
+        </div>
+      </section>
+
+      <!-- Project facts -->
+      <section class="cs-section cs-facts" id="lm-facts" aria-label="Project details">
+        <div class="container">
+          <dl class="facts">
+            <div class="facts__item facts__item--year">
+              <dt>Year</dt>
+              <dd>2026</dd>
+            </div>
+            <div class="facts__item facts__item--timeline">
+              <dt>Timeline</dt>
+              <dd>5 months</dd>
+            </div>
+            <div class="facts__item facts__item--industry">
+              <dt>Industry</dt>
+              <dd>Fintech</dd>
+            </div>
+            <div class="facts__item facts__item--company">
+              <dt>Company</dt>
+              <dd>Infinite Ventures Lending Corporation PH</dd>
+            </div>
+            <div class="facts__item facts__item--team">
+              <dt>Team</dt>
+              <dd>2 Product Designers (Fyn &amp; Markuss), 3 Developers, 2 Project Managers</dd>
+            </div>
+            <div class="facts__item facts__item--tools">
+              <dt>Tools</dt>
+              <dd>Figma Design, Figma Make</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         SEL
+         ===================================================== -->
+    <div class="cs-panel" role="tabpanel" id="panel-sel" aria-labelledby="tab-sel" hidden>
+      <!-- Hero -->
+      <section class="cs-section cs-hero" id="sel-hero">
+        <div class="container cs-hero__grid">
+          <div class="cs-hero__text">
+            <h1 data-reveal class="title title--xl cs-title">Making room<br class="br-desk"> for more ways<br class="br-desk"> to learn</h1>
+            <p class="cs-hero__lead">Evolving Everyday Speech's Social Emotional Learning (SEL) platform to accommodate new grade levels, expanded learning materials, and a smoother experience for teachers and students.</p>
+          </div>
+          <figure class="media cs-hero__art" data-label="Hero artwork">
+            <img src="assets/images/case-studies/sel/sel-01-hero.webp" width="1224" height="1130" loading="lazy" alt="The Everyday Speech SEL curriculum page on a laptop, surrounded by the platform's illustrated characters" onerror="this.remove()">
+          </figure>
+        </div>
+      </section>
+
+      <!-- Project facts -->
+      <section class="cs-section cs-facts" id="sel-facts" aria-label="Project details">
+        <div class="container">
+          <dl class="facts">
+            <div class="facts__item facts__item--year"><dt>Year</dt><dd>2023</dd></div>
+            <div class="facts__item facts__item--timeline"><dt>Timeline</dt><dd>1 month</dd></div>
+            <div class="facts__item facts__item--industry"><dt>Industry</dt><dd>Edtech</dd></div>
+            <div class="facts__item facts__item--company"><dt>Company</dt><dd>Everyday Speech</dd></div>
+            <div class="facts__item facts__item--team"><dt>Team</dt><dd>Product (Markuss &amp; Lynn), Content, Clinical, Development, and Sales</dd></div>
+            <div class="facts__item facts__item--tools"><dt>Tools</dt><dd>Figma</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         SANTI
+         ===================================================== -->
+    <div class="cs-panel" role="tabpanel" id="panel-santi" aria-labelledby="tab-santi" hidden>
+      <!-- Hero -->
+      <section class="cs-section cs-hero" id="santi-hero">
+        <div class="container cs-hero__grid">
+          <div class="cs-hero__text">
+            <h1 data-reveal class="title title--xl cs-title">What if<br class="br-desk"> studying felt<br class="br-desk"> like a game?</h1>
+            <p class="cs-hero__lead">Designing a mobile-friendly learning platform that brings lessons, progress tracking, and classroom management together through a more engaging experience.</p>
+          </div>
+          <figure class="media cs-hero__art" data-label="Hero artwork">
+            <img src="assets/images/case-studies/santi/santi-01-hero.webp" width="940" height="896" loading="lazy" alt="The Santi student dashboard on desktop and phone, surrounded by bursts of colorful confetti" onerror="this.remove()">
+          </figure>
+        </div>
+      </section>
+
+      <!-- Project facts -->
+      <section class="cs-section cs-facts" id="santi-facts" aria-label="Project details">
+        <div class="container">
+          <dl class="facts">
+            <div class="facts__item facts__item--year"><dt>Year</dt><dd>2021</dd></div>
+            <div class="facts__item facts__item--timeline"><dt>Timeline</dt><dd>2 months</dd></div>
+            <div class="facts__item facts__item--industry"><dt>Industry</dt><dd>Edtech</dd></div>
+            <div class="facts__item facts__item--company"><dt>Company</dt><dd>Digiteer,<br class="br-desk"> for Don Bosco Makati</dd></div>
+            <div class="facts__item facts__item--team"><dt>Team</dt><dd>Lead Design (Markuss), 1 Frontend Dev, 1 Full-stack Dev, 1 PM</dd></div>
+            <div class="facts__item facts__item--tools"><dt>Tools</dt><dd>Figma</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shown under every tab while the case studies are being rewritten -->
+    <section class="cs-soon">
+      <div class="container">
+        <h2 class="title cs-heading">Under construction</h2>
+        <a class="btn" href="index.html">Back to home</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container site-footer">
+    <p>Copyright © 2026<br>Made by Markuss Javier</p>
+    <p class="site-footer__right">Designed in Figma,<br>built with Claude Code.</p>
+  </footer>
+
+  <script src="js/case-studies.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/touch.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0254937c5268467c976f8fced0f6933c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

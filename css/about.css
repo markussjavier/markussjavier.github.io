@@ -1,0 +1,317 @@
+/* =====================================================
+   about.css — styles only for the About me page
+   (uses the same 12-column grid as the Figma design)
+   ===================================================== */
+
+.grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--grid-gap); }
+
+/* ---- Photo + intro (wider than the usual page width: 1200px on a 1440 screen) ---- */
+.about-intro {
+  width: min(1200px, 100% - 2 * var(--page-margin)); margin: 64px auto 0;
+  display: grid; grid-template-columns: 36.667% 52.5%; justify-content: space-between; align-items: start;
+}
+.about-intro__photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.about-intro__text {
+  margin-top: 0;
+  font-family: var(--font-title); font-weight: 700; font-size: 32px; line-height: 38px;
+  letter-spacing: var(--ls-heading); color: var(--text-title);
+}
+.about-intro__text p + p { margin-top: 24px; }
+.about-intro__text .about-intro__links {
+  font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 21px; letter-spacing: 0;
+  color: var(--text-primary);
+}
+
+/* ---- Sections ---- */
+.section { margin-top: 32px; }
+.section > .title { margin: 0; }
+.section .section__body { margin-top: 34px; }
+.empty-note { margin-top: 35px; text-align: center; font-size: 14px; line-height: 21px; color: var(--text-primary); }
+
+/* ---- Spacing between the About me sections ---- */
+.page-about .section { margin-top: 160px; }
+.page-about .section--tight { margin-top: 32px; }
+.page-about #upcoming { margin-top: 145px; }
+.page-about .section > .title + .empty-note { margin-top: 32px; }
+
+/* =====================================================
+   Career journey (js/journey.js)
+   Desktop: 3 cards beside the intro, then 4 per row. Phones: one deck.
+   ===================================================== */
+.page-about .journey { margin-top: 107px; }
+.journey__grid {
+  margin-top: 54px; display: grid; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); column-gap: var(--grid-gap); row-gap: 35px;
+}
+.journey__intro { grid-column: 1; grid-row: 1; }
+.journey__lead {
+  font-family: var(--font-title); font-weight: 700; font-size: 32px; line-height: 38px;
+  letter-spacing: var(--ls-heading); color: var(--text-title);
+}
+.journey__toggle { margin-top: 34px; }
+.journey__hint { display: none; }
+.journey__cards { display: contents; list-style: none; margin: 0; padding: 0; }
+
+.jcard { display: block; position: relative; aspect-ratio: 250 / 385; perspective: 1400px; }
+.jcard__btn {
+  display: block; position: relative; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.jcard__btn:focus-visible { outline: 2px solid var(--text-title); outline-offset: 6px; }
+.jcard__lift { display: block; width: 100%; height: 100%; transition: transform .3s cubic-bezier(.3, .7, .3, 1); }
+.jcard__flip {
+  display: block; position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform .75s cubic-bezier(.45, .05, .25, 1);
+}
+.jcard.is-open .jcard__flip { transform: rotateY(180deg); }
+.jcard__flip.is-instant { transition: none; }
+.jcard__face {
+  position: absolute; inset: 0; overflow: hidden;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  border: 1px solid; transition: box-shadow .3s cubic-bezier(.3, .7, .3, 1), background-color .3s ease;
+}
+/* closed side: the artwork */
+.jcard__face--closed { background: var(--bg); border-color: var(--button); }
+.jcard__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity .3s ease; }
+.jcard__cue {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center;
+  font-family: var(--font-title); font-weight: 700; font-size: 24px; line-height: 28px; letter-spacing: var(--ls-heading);
+  color: var(--text-title); opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+.jcard__cue--mob { display: none; }
+/* open side: the story */
+.jcard__face--open { background: var(--bg); border-color: #fff; transform: rotateY(180deg); }
+.jcard__dot { position: absolute; left: 32px; top: 24px; width: 16px; height: 16px; border: 1px solid #fff; border-radius: 50%; }
+.jcard__date {
+  position: absolute; right: 32px; top: 24px; font-size: 12px; line-height: 16px; letter-spacing: .14em; color: var(--text-secondary);
+}
+.jcard__text { position: absolute; left: 32px; right: 32px; bottom: 31px; font-size: 16px; line-height: 24px; color: #fff; }
+
+/* hovered: the card is pushed up 8px and its solid shadow shows underneath */
+@media (hover: hover) {
+  .jcard__btn:hover .jcard__lift { transform: translateY(-8px); }
+  .jcard__btn:hover .jcard__face--closed { background: #131712; box-shadow: 0 8px 0 var(--button); }
+  .jcard__btn:hover .jcard__face--closed .jcard__art { opacity: .33; }
+  .jcard__btn:hover .jcard__cue--desk { opacity: 1; }
+  .jcard__btn:hover .jcard__face--open { box-shadow: 0 8px 0 #fff; }
+}
+.jcard.is-hover .jcard__lift { transform: translateY(-8px); }
+.jcard.is-hover .jcard__face--closed { background: #131712; box-shadow: 0 8px 0 var(--button); }
+.jcard.is-hover .jcard__face--closed .jcard__art { opacity: .33; }
+.jcard.is-hover .jcard__cue--desk { opacity: 1; }
+.jcard.is-open .jcard__btn:focus-visible .jcard__lift { transform: translateY(-8px); }
+.jcard.is-open .jcard__btn:focus-visible .jcard__face--open { box-shadow: 0 8px 0 #fff; }
+
+/* laying the cards on the table when you scroll to the section */
+.jcard { transition: transform .85s cubic-bezier(.2, .85, .25, 1.06) calc(var(--i) * 110ms), opacity .4s ease calc(var(--i) * 110ms); }
+.is-pre .jcard { opacity: 0; transform: translate(var(--dx, 0), var(--dy, -90px)) rotate(var(--rot, 0deg)) scale(1.18); pointer-events: none; }
+.jcard:nth-child(7n+1) { --rot: -9deg;  --dx: -60px; --dy: -130px; }
+.jcard:nth-child(7n+2) { --rot: 7deg;   --dx: 30px;  --dy: -150px; }
+.jcard:nth-child(7n+3) { --rot: -5deg;  --dx: 70px;  --dy: -120px; }
+.jcard:nth-child(7n+4) { --rot: 8deg;   --dx: -40px; --dy: -160px; }
+.jcard:nth-child(7n+5) { --rot: -7deg;  --dx: 20px;  --dy: -140px; }
+.jcard:nth-child(7n+6) { --rot: 10deg;  --dx: -70px; --dy: -125px; }
+.jcard:nth-child(7n+7) { --rot: -6deg;  --dx: 50px;  --dy: -155px; }
+
+/* =====================================================
+   2026: the page itself turns green (js/year-fade.js adds .is-year to <html>)
+   ===================================================== */
+.year { margin-top: 143px; padding: 86px 0 84px; color: #fff; transition: color .8s ease; }
+html.is-year .year { color: var(--bg); }
+.year__label { font-size: 12px; line-height: 18px; letter-spacing: .12em; }
+.year__text {
+  max-width: 912px; margin-top: 24px;
+  font-family: var(--font-title); font-weight: 700; font-size: 32px; line-height: 38px; letter-spacing: var(--ls-heading);
+}
+.year__text p + p { margin-top: 24px; }
+.year__text p:last-child { margin-top: 21px; }
+.year__link { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.year__note { margin-top: 20px; font-size: 14px; line-height: 22px; }
+.year__arrow { margin-top: 28px; }
+@media (hover: hover) { .year__link:hover { text-decoration-thickness: 3px; } }
+
+/* =====================================================
+   Closing call to action
+   ===================================================== */
+.closing { margin-top: 162px; text-align: center; }
+.closing__title { margin: 0; }
+.closing__text { margin-top: 17px; font-size: 14px; line-height: 21px; color: var(--text-title); }
+.closing__where { margin-top: 20px; font-size: 14px; line-height: 21px; color: var(--text-title); }
+.closing__btn { margin-top: 39px; min-width: 160px; }
+
+/* ---- Cards (events, prints, music) ---- */
+.cards-grid { list-style: none; margin: 0; padding: 0; }
+.cards-grid--events { row-gap: 35px; }
+.cards-grid--events > li { grid-column: span 4; }
+.cards-grid--wide { row-gap: 32px; }
+.cards-grid--wide > li { grid-column: span 6; }
+.info-card {
+  display: flex; flex-direction: column; height: 100%;
+  border: 1px solid var(--text-title); color: var(--text-title); text-decoration: none;
+  transition: border-color .15s ease;
+}
+.info-card img { display: block; width: 100%; height: auto; }
+.info-card--square img { aspect-ratio: 1; object-fit: cover; }
+.info-card__body { padding: 17px 15px 20px; }
+.meta { font-size: 16px; line-height: 16px; color: var(--text-title); }
+.meta--unavailable { color: #ff0000; }
+.card-title {
+  margin-top: 19px; font-family: var(--font-title); font-weight: 700; font-size: 32px; line-height: 32px;
+  letter-spacing: var(--ls-heading); color: var(--text-title); transition: color .15s ease;
+}
+.card-note { margin-top: 20px; font-size: 12px; line-height: 12px; color: var(--text-secondary); }
+@media (hover: hover) {
+  a.info-card:hover { border-color: var(--button); }
+  a.info-card:hover .card-title { color: var(--button); }
+}
+a.info-card:focus-visible { border-color: var(--button); }
+a.info-card:focus-visible .card-title { color: var(--button); }
+a.info-card:active { border-color: var(--button-pressed); }
+a.info-card, .video-tile { -webkit-tap-highlight-color: transparent; }
+
+/* ---- Prints: zoom into the artwork on mouse hover (js/print-zoom.js) ---- */
+.zoom-thumb--pan { position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.info-card .zoom-thumb img.pan {
+  position: absolute; top: 0; left: 0; width: 200%; max-width: none; height: auto;  /* 200% = ZOOM in print-zoom.js */
+  visibility: hidden; opacity: 0; pointer-events: none;
+}
+.info-card .zoom-thumb.is-panning img.pan { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .info-card .zoom-thumb.is-panning img.pan { transition: opacity .15s ease; }
+}
+
+/* ---- Call-to-action boxes ---- */
+.cta {
+  margin-top: 32px; min-height: 155px; padding: 23px 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  border: 1px solid var(--text-title); color: var(--text-title); font-size: 16px; line-height: 24px;
+}
+.cta .btn { margin-top: 18px; }
+
+/* ---- Tattoo flashes: two sets, each = one big drawing + six small ones ---- */
+.flash-sets { row-gap: 32px; }
+.flash-set { grid-column: span 6; display: grid; row-gap: 35px; align-content: start; }
+.flash-set img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.flash-small { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+
+/* ---- Video edits ---- */
+.videos { list-style: none; margin: 0; padding: 0; row-gap: 35px; }
+.videos > li { grid-column: span 3; }
+.video-tile { display: block; box-shadow: 0 0 0 2px transparent; transition: box-shadow .15s ease; }
+.video-tile img { display: block; width: 100%; height: auto; }
+
+/* hover preview frames, stacked on top of the thumbnail (js/video-preview.js) */
+.video-tile { position: relative; }
+.video-tile img.video-tile__frame {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+  visibility: hidden; pointer-events: none;
+}
+.video-tile img.video-tile__frame.is-showing { visibility: visible; }
+@media (hover: hover) { .video-tile:hover { box-shadow: 0 0 0 2px var(--button); } }
+.video-tile:focus-visible { box-shadow: 0 0 0 2px var(--button); }
+.video-tile:active { box-shadow: 0 0 0 2px var(--button-pressed); }
+
+.page-about .site-footer { margin-top: 160px; padding-bottom: 82px; }
+
+/* ---- Phones ---- */
+@media (max-width: 767px) {
+  .about-intro { width: min(450px, 100% - 2 * var(--page-margin)); margin-top: 31px; display: block; }
+  .about-intro__photo { display: block; }
+  .about-intro__text { margin-top: 31px; font-size: 24px; line-height: 24px; }
+  .about-intro__text .about-intro__links { font-size: 14px; line-height: 21px; }
+
+  /* spacing between sections on phones */
+  .page-about .section { margin-top: 96px; }
+  .page-about .section--tight { margin-top: 32px; }
+  .page-about #upcoming { margin-top: 60px; }
+  .page-about .journey { margin-top: 82px; }
+
+  /* ---- Career journey: one deck of cards (js/journey.js) ---- */
+  .journey__grid { display: block; margin-top: 15px; }
+  .journey__lead { font-size: 24px; line-height: 28.8px; }
+  .journey__toggle { display: none; }
+  .journey__hint { display: block; margin-top: 16px; font-size: 14px; line-height: 21px; color: var(--text-primary); }
+  .journey__cards {
+    display: block; position: relative; width: min(100%, 340px); margin: 15px auto 0; aspect-ratio: 290 / 447;
+    touch-action: pan-y; -webkit-user-select: none; user-select: none; perspective: 1600px;
+  }
+  .jcard {
+    position: absolute; inset: 0; aspect-ratio: auto; perspective: none; will-change: transform;
+    transform: translate(calc(var(--p, 0) * 4px), calc(var(--p, 0) * 4px));
+    transition: transform .5s cubic-bezier(.3, .8, .3, 1), opacity .3s ease;
+    z-index: var(--z, 0);
+  }
+  .is-pre .jcard { opacity: 1; transform: translate(calc(var(--p, 0) * 4px), calc(var(--p, 0) * 4px)); pointer-events: auto; }
+  .jcard__btn { cursor: grab; }
+  .jcard__lift { transition: none; transform: none !important; }
+  .jcard__face { box-shadow: none !important; }
+  .jcard__face--closed { border-color: var(--button); }
+  .jcard:not(.is-top) .jcard__face--open > * { visibility: hidden; }   /* cards underneath only show their edges */
+  .jcard__cue--desk { display: none; }
+  .jcard__cue--mob { display: block; }
+  .jcard__face--closed { background: var(--bg) !important; }
+  /* the first card dims a little when the 'Tap or swipe' label appears */
+  .journey__cards.is-cue .jcard.is-top:not(.is-open) .jcard__face--closed { background: #131712 !important; }
+  .journey__cards.is-cue .jcard.is-top:not(.is-open) .jcard__art { opacity: .33 !important; }
+  .journey__cards.is-cue .jcard.is-top:not(.is-open) .jcard__cue--mob { opacity: 1; }
+  .jcard__cue { transition: opacity .6s ease; }
+  /* cards flying in for the shuffle / flying out when swiped away */
+  .journey__cards.is-shuffling .jcard { transition: none; }
+  .jcard.is-gone { opacity: 0; transition: transform .55s cubic-bezier(.3, .6, .4, 1), opacity .45s ease .1s; pointer-events: none; }
+  .jcard.is-dragging { transition: none; }
+  .jcard.is-settling { transition: transform .35s cubic-bezier(.3, .8, .3, 1); }
+  .section .section__body { margin-top: 25px; }
+  .empty-note { margin-top: 16px; text-align: left; }
+
+  .cards-grid { display: grid; }
+  .cards-grid--events { grid-template-columns: repeat(2, 1fr); column-gap: 10px; row-gap: 12px; }
+  .cards-grid--events > li { grid-column: auto; }
+  .cards-grid--wide { grid-template-columns: 1fr; row-gap: 32px; }
+  .cards-grid--wide > li { grid-column: auto; }
+  .info-card__body { padding: 17px 8px 16px; }
+  .cards-grid--events .info-card__body { padding: 9px 8px 8px; }
+  .cards-grid--events .card-note { max-width: 100px; }
+  .meta { font-size: 10px; line-height: 10px; }
+  .card-title { margin-top: 10px; font-size: 16px; line-height: 16px; }
+  .card-note { margin-top: 10px; font-size: 10px; line-height: 13px; }
+
+  .cta { margin-top: 24px; min-height: 0; font-size: 14px; line-height: 21px; }
+  .cta .btn { font-size: 12px; }
+
+  .flash-sets { display: grid; grid-template-columns: 1fr; row-gap: 32px; }
+  .flash-set { grid-column: auto; row-gap: 10px; }
+  .flash-small { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  .videos { grid-template-columns: repeat(2, 1fr); column-gap: 10px; row-gap: 10px; }
+  .videos > li { grid-column: auto; }
+  .video-tile img { aspect-ratio: 140 / 189.5; object-fit: cover; }
+
+  /* small spacing tweaks so every block lines up with the mobile design */
+  #prints .section__body { margin-top: 33px; }
+  #prints .cta { margin-top: 33px; }
+  #tattoo { margin-top: 33px; }
+  .page-about #music { margin-top: 80px; }
+  .page-about #music .section__body { margin-top: 22px; }
+  #video { margin-top: 34px; }
+  .page-about .site-footer { margin-top: 47px; padding-bottom: 87px; }
+
+  .year { margin-top: 114px; padding: 58px 0 27px; }
+  .year__text { margin-top: 24px; font-size: 24px; line-height: 28.8px; }
+  .year__text p + p { margin-top: 24px; }
+  .year__note { margin-top: 26px; font-size: 14px; line-height: 21px; }
+  .year__arrow { margin-top: 24px; }
+
+  .closing { margin-top: 119px; text-align: left; }
+  .closing__title { font-size: 40px; line-height: 41px; }
+  .closing__text { margin-top: 22px; font-size: 14px; line-height: 21px; }
+  .closing__text .br-desk { display: none; }
+  .closing__where { margin-top: 20px; }
+  .closing__btn { display: flex; width: 100%; margin-top: 24px; font-size: 14px; }
+}
+
+/* ---- Opening animation (see js/reveal.js): the photo and text slide in; this stops a sideways scrollbar meanwhile ---- */
+main { overflow-x: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jcard, .jcard__flip, .jcard__lift, .jcard__face, .jcard__art, .jcard__cue, .year { transition: none !important; }
+}

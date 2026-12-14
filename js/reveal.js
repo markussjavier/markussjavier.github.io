@@ -12,7 +12,7 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var LETTER_DELAY = 38;    // milliseconds between one letter and the next
+  var LETTER_DELAY = 20;    // milliseconds between one letter and the next
   var LETTER_TIME = 900;    // how long each letter takes to come into focus
   var TITLE_REST_AT = 0.8;  // the rest of the page starts fading in when the title is this far along (0 to 1)
   var SLIDE_TIME = 900;     // how long a slide takes
@@ -130,6 +130,7 @@
         if (keep.indexOf(c) >= 0 || rest.indexOf(c) >= 0) { return; }
         if (/^(SCRIPT|STYLE|NOSCRIPT|LINK|TEMPLATE)$/.test(c.tagName)) { return; }
         if (c.classList.contains("menu")) { return; }
+        if (c.classList.contains("site-header") || c.classList.contains("cards")) { return; }   // the header (with its button) and the homepage cards never wait for the title
         rest.push(c);
       });
     });

@@ -7,7 +7,8 @@
 /* ---------- Fonts ---------- */
 @font-face {
   font-family: "Alte Haas Grotesk";
-  src: url("../assets/fonts/AlteHaasGrotesk-Bold.woff") format("woff");
+  src: url("../assets/fonts/AlteHaasGrotesk-Bold.woff2") format("woff2"),
+       url("../assets/fonts/AlteHaasGrotesk-Bold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -362,12 +363,16 @@ html.has-intro body { visibility: hidden; }
 .rv-ch { display: inline-block; opacity: 0; }
 .rv-play .rv-ch {
   animation: rv-blur-in .9s cubic-bezier(.22, .7, .2, 1) both;
-  animation-delay: calc(var(--i) * 38ms);
+  animation-delay: calc(var(--i) * 20ms);
 }
+/* Only opacity and transform animate (both run on the graphics card), and the grain filter is switched off
+   while the letters move, so the title doesn't have to be redrawn every frame. reveal.js removes .rv-play when done. */
+.grain.rv-play { filter: none; }
+.rv-play .rv-ch { will-change: opacity, transform; }
 @keyframes rv-blur-in {
-  0%   { opacity: 0; filter: blur(14px); transform: scale(1.18); }
+  0%   { opacity: 0; transform: translate3d(0, .12em, 0) scale(1.12); }
   60%  { opacity: 1; }
-  100% { opacity: 1; filter: blur(0);    transform: none; }
+  100% { opacity: 1; transform: none; }
 }
 /* "Slide Left": used by the About page photo and text */
 @keyframes rv-slide-left {

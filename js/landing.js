@@ -169,3 +169,35 @@
     sync();
   }
 })();
+
+/* Card pictures: the hover and pressed pictures (about 660 KB) wait until the page has loaded, so they don't
+   slow down the first view. They load right away if you point at, tab to or touch a card first, and are
+   decoded ahead of time so the first hover doesn't stutter. Phones never show the pressed picture, so they skip it. */
+(function () {
+  "use strict";
+  var cards = document.querySelectorAll(".card");
+  if (!cards.length) { return; }
+  var touch = window.matchMedia("(hover: none)").matches;
+  function load(img) {
+    var src = img.getAttribute("data-src");
+    if (!src) { return; }
+    img.removeAttribute("data-src");
+    img.src = src;
+    if (img.decode) { img.decode().catch(function () {}); }
+  }
+  Array.prototype.forEach.call(cards, function (card) {
+    ["pointerenter", "focusin", "touchstart"].forEach(function (type) {
+      card.addEventListener(type, function () { card.querySelectorAll("img[data-src]").forEach(load); }, { once: true, passive: true });
+    });
+  });
+  function loadAll() {
+    Array.prototype.forEach.call(cards, function (card) {
+      card.querySelectorAll("img[data-src]").forEach(function (img) {
+        if (touch && img.classList.contains("card__art--active")) { return; }
+        load(img);
+      });
+    });
+  }
+  function whenIdle() { (window.requestIdleCallback || function (fn) { setTimeout(fn, 200); })(loadAll); }
+  if (document.readyState === "complete") { whenIdle(); } else { window.addEventListener("load", whenIdle); }
+})();

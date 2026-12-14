@@ -92,6 +92,7 @@
   opacity: 0; transition: opacity .2s ease;
 }
 .card__art--default { opacity: 1; }
+.card__art:not([src]) { visibility: hidden; }   /* hover/pressed pictures before js/landing.js loads them */
 @media (hover: hover) { .card:hover .card__art--hover { opacity: 1; } }
 .card:focus-visible .card__art--hover { opacity: 1; }
 .card:active .card__art--active { opacity: 1; transition-duration: .08s; }

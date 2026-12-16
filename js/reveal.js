@@ -18,6 +18,7 @@
   var SLIDE_TIME = 900;     // how long a slide takes
   var SLIDE_STAGGER = 150;  // the second slide starts this much later
   var SLIDE_PAUSE = 450;    // pause after the slides land, before the rest of the page fades in
+  var GRAIN_TIME = 800;     // how long the grain takes to ease in, once a grainy title's letters have landed
   var REST_FADE = 900;      // how long the rest of the page takes to fade in
 
   /* ---- Split a title into words and letters ----
@@ -93,14 +94,43 @@
       el.removeAttribute("aria-label");
       el.classList.remove("rv-play");
       el.__rv = null;
+      if (el.classList.contains("grain")) { easeGrain(el); }
     }, (info.count - 1) * LETTER_DELAY + LETTER_TIME + 100);
     return (info.count - 1) * LETTER_DELAY + LETTER_TIME;
+  }
+
+  /* ---- Ease into the grain ----
+     A url() filter can't be transitioned, so the title (grain already on, so it is drawn only once) fades in
+     while a clean copy laid on top of it fades out. Done entirely from here, with no help from the stylesheet,
+     so a visitor with an older cached base.css never sees the copy unstyled. */
+  function easeGrain(el) {
+    if (!el.animate || !el.offsetParent) { return; }   // very old browser, or title not on screen: grain just appears
+    var copy = el.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.removeAttribute("data-reveal");
+    copy.removeAttribute("data-reveal-scroll");
+    copy.setAttribute("aria-hidden", "true");
+    var box = el.getBoundingClientRect();
+    var s = copy.style;
+    s.position = "absolute"; s.margin = "0"; s.boxSizing = "border-box";
+    s.left = el.offsetLeft + "px"; s.top = el.offsetTop + "px";
+    s.width = box.width + "px"; s.height = box.height + "px";
+    s.filter = "none"; s.pointerEvents = "none";
+    el.parentNode.insertBefore(copy, el.nextSibling);
+    var at = copy.getBoundingClientRect();              // offsetLeft/Top are whole pixels: correct the fraction
+    s.left = (el.offsetLeft + box.left - at.left) + "px";
+    s.top = (el.offsetTop + box.top - at.top) + "px";
+
+    function done() { if (copy.parentNode) { copy.parentNode.removeChild(copy); } }
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: GRAIN_TIME, easing: "ease-out" });
+    copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: GRAIN_TIME, easing: "ease-in", fill: "forwards" });
+    window.setTimeout(done, GRAIN_TIME + 50);
   }
 
   function fontOf(t) { var c = window.getComputedStyle(t); return c.fontWeight + " " + c.fontSize + " " + c.fontFamily; }
 
   /* ---- Wait until fonts and the pictures we animate are ready (but never longer than 1.2 seconds) ---- */
-  function whenReady(targets, fn) {
+  function whenReady(targets, fn, ownFontOnly) {
     var done = false;
     function go() { if (!done) { done = true; fn(); } }
     var waits = [];
@@ -109,7 +139,7 @@
         void t.offsetWidth;                                   // make the browser start loading the font
         waits.push(document.fonts.load(fontOf(t), t.textContent || "A"));
       });
-      waits.push(document.fonts.ready);
+      if (!ownFontOnly) { waits.push(document.fonts.ready); }   // a title needn't wait for the other fonts on the page
     }
     targets.forEach(function (t) { if (t.decode) { waits.push(t.decode().catch(function () {})); } });   // pictures
     Promise.all(waits).then(go, go);
@@ -187,7 +217,7 @@
         });
         fadeInRest(rest, SLIDE_TIME + (slides.length - 1) * SLIDE_STAGGER + SLIDE_PAUSE);
       }
-    });
+    }, !!title);
   }
 
   /* ---- Titles that animate when you SCROLL to them (mark them with data-reveal-scroll) ---- */
@@ -199,7 +229,7 @@
         if (!entry.isIntersecting) { return; }
         var t = entry.target;
         scrollIO.unobserve(t);
-        whenReady([t], function () { split(t); t.classList.remove("rv-pending"); play(t); });
+        whenReady([t], function () { split(t); t.classList.remove("rv-pending"); play(t); }, true);
       });
     }, { threshold: 0.6 });
     scrollTitles.forEach(function (t) { scrollIO.observe(t); });

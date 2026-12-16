@@ -1,7 +1,7 @@
 /* =====================================================
    case-studies.js — switches between the three tabs
    (LoanMatcha, SEL, Santi). Each tab has its own link:
-   case-studies.html#loanmatcha  /  #sel  /  #santi
+   /case-studies#loanmatcha  /  #sel  /  #santi
    ===================================================== */
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.cs-tab'));

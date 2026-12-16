@@ -6,22 +6,22 @@
 
   /* ---- The links (edit here) ---- */
   var MENU = [
-    { label: "Home",         href: "index.html" },
-    { label: "About me",     href: "about.html" },
+    { label: "Home",         href: "/" },
+    { label: "About me",     href: "/about" },
     { label: "Case studies", children: [
-        { label: "LoanMatcha", href: "case-studies.html#loanmatcha" },
-        { label: "SEL",        href: "case-studies.html#sel" },
-        { label: "Santi",      href: "case-studies.html#santi" }
+        { label: "LoanMatcha", href: "/case-studies#loanmatcha" },
+        { label: "SEL",        href: "/case-studies#sel" },
+        { label: "Santi",      href: "/case-studies#santi" }
     ] },
-    { label: "Services",     href: "services.html" },
-    { label: "Get in touch", href: "contact.html" }
+    { label: "Services",     href: "/services" },
+    { label: "Get in touch", href: "/contact" }
   ];
 
   var openBtn = document.querySelector(".menu-btn");
   if (!openBtn) { return; }
 
   var NS = "http://www.w3.org/2000/svg";
-  var page = (window.location.pathname.split("/").pop() || "index.html");
+  var page = window.location.pathname.replace(/(index)?\.html$/, "") || "/";
   var root = document.documentElement;
   var lastFocus = null;
 

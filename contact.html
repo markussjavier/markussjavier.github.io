@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>/* show /about instead of /about.html */if(/\.html$/.test(location.pathname)&&location.protocol!=="file:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get in touch — Markuss Javier</title>
   <meta name="description" content="Let’s talk! Reach Markuss Javier by email, WhatsApp, LinkedIn or CV.me.">
 
   <!-- Link preview: the picture and text shown when someone shares this page -->
-  <meta property="og:url" content="https://markussjavier.com/contact.html">
+  <meta property="og:url" content="https://markussjavier.com/contact">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Markuss Javier">
   <meta property="og:title" content="Get in touch — Markuss Javier">
@@ -49,7 +50,7 @@
   </svg>
 
   <header class="site-header site-header--nav">
-    <a class="site-logo" href="index.html" aria-label="Markuss, back to the homepage"><img src="assets/images/icons/home-logo.svg" width="99" height="48" alt=""></a>
+    <a class="site-logo" href="/" aria-label="Markuss, back to the homepage"><img src="assets/images/icons/home-logo.svg" width="99" height="48" alt=""></a>
     <p class="page-label">Get in touch</p>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V7H3V5ZM3 11H21V13H3V11ZM3 17H21V19H3V17Z"/></svg></button>
   </header>

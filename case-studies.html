@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>/* show /about instead of /about.html */if(/\.html$/.test(location.pathname)&&location.protocol!=="file:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LoanMatcha — Case studies — Markuss Javier</title>
   <meta name="description" content="Case studies by Markuss Javier, product designer and visual artist.">
 
   <!-- Link preview: the picture and text shown when someone shares this page -->
-  <meta property="og:url" content="https://markussjavier.com/case-studies.html">
+  <meta property="og:url" content="https://markussjavier.com/case-studies">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Markuss Javier">
   <meta property="og:title" content="Case studies — Markuss Javier">
@@ -34,7 +35,7 @@
   <!-- ===== Fixed top bar: Back + tabs ===== -->
   <header class="cs-header">
     <div class="container cs-header__inner">
-      <a class="site-logo" href="index.html" aria-label="Markuss, back to the homepage"><img src="assets/images/icons/home-logo.svg" width="99" height="48" alt=""></a>
+      <a class="site-logo" href="/" aria-label="Markuss, back to the homepage"><img src="assets/images/icons/home-logo.svg" width="99" height="48" alt=""></a>
 
       <nav class="cs-tabs" role="tablist" aria-label="Case studies">
         <a class="cs-tab" role="tab" id="tab-loanmatcha" href="#loanmatcha" data-tab="loanmatcha" aria-controls="panel-loanmatcha">LoanMatcha</a>
@@ -181,7 +182,7 @@
     <section class="cs-soon">
       <div class="container">
         <h2 class="title cs-heading">Under construction</h2>
-        <a class="btn" href="index.html">Back to home</a>
+        <a class="btn" href="/">Back to home</a>
       </div>
     </section>
 

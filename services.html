@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>/* show /about instead of /about.html */if(/\.html$/.test(location.pathname)&&location.protocol!=="file:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Services — Markuss Javier</title>
   <meta name="description" content="Services by Markuss Javier: UI/UX design, visual identity, poster design, illustration, video editing, tattoo flashes, prints and more.">
 
   <!-- Link preview: the picture and text shown when someone shares this page -->
-  <meta property="og:url" content="https://markussjavier.com/services.html">
+  <meta property="og:url" content="https://markussjavier.com/services">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Markuss Javier">
   <meta property="og:title" content="Services — Markuss Javier">
@@ -52,7 +53,7 @@
   </svg>
 
   <header class="site-header site-header--nav">
-    <a class="site-logo" href="index.html" aria-label="Markuss, back to the homepage"><img src="assets/images/icons/home-logo.svg" width="99" height="48" alt=""></a>
+    <a class="site-logo" href="/" aria-label="Markuss, back to the homepage"><img src="assets/images/icons/home-logo.svg" width="99" height="48" alt=""></a>
     <p class="page-label">Services</p>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V7H3V5ZM3 11H21V13H3V11ZM3 17H21V19H3V17Z"/></svg></button>
   </header>
@@ -222,7 +223,7 @@
       <h2 class="title grain closing__title" id="closing-title" data-reveal-scroll>Let’s make sense of something.</h2>
       <p class="closing__text">Open to full-time product design roles,<br class="br-desk"> and to select projects.</p>
       <p class="closing__where">Metro Manila / Philippines / Remote</p>
-      <a class="btn closing__btn" href="contact.html">Talk to me</a>
+      <a class="btn closing__btn" href="/contact">Talk to me</a>
     </section>
   </main>
 
